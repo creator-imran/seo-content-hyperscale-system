@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System test suite (engine integrity · generator · linter ground truths · brand manager)
+        run: python tests/test_system.py
+
+      - name: Compile all Python
+        run: python -m compileall -q generator scripts tools tests
+
+      - name: Linter self-test (dirty fixture MUST fail)
+        run: |
+          if python tools/lint_article.py tests/fixtures/dirty-article.md --keyword "cloud migration"; then
+            echo "linter regression: dirty fixture passed"; exit 1
+          else
+            echo "linter correctly rejects the dirty fixture"
+          fi
+
+      - name: DOCX render smoke (example brand, isolated HOME)
+        run: |
+          pip install -q python-docx
+          export HOME=$RUNNER_TEMP/home && mkdir -p $HOME
+          python generator/build_brand.py --profile brand-profile/examples/acme-cloudworks.json
+          python scripts/make_docx.py tests/fixtures/clean-article.md --brand acme-cloudworks --out $RUNNER_TEMP/out
+          test -f $RUNNER_TEMP/out/cloud-migration-services-2026.docx

@@ -1,0 +1,70 @@
+{
+  "_comment": "FICTIONAL example brand profile. Copy this file, replace every value with the real brand's data, validate with tools/check_bundle.py, then run generator/build_brand.py. TIP: if you have run an SEO audit on the brand (e.g. with claude-seo-pro), its business profile, keyword research, and competitor-gap output map directly onto icp/ service_areas below.",
+  "brand": {
+    "name": "Acme CloudWorks",
+    "publication_name": "CloudWorks Perspective",
+    "parent_company": "Acme CloudWorks Inc.",
+    "website": "https://example.com",
+    "industry": "cloud migration and managed cloud operations"
+  },
+  "voice": {
+    "persona": "senior cloud strategy consultant from a Big 4 advisory firm",
+    "audience_summary": "CTOs, VPs of Infrastructure, and Heads of Platform at 200+ employee companies evaluating cloud operations partners",
+    "extra_banned_terms": ["cloud journey", "lift-and-shift magic"],
+    "extra_connector_phrases": ["Here is what that means for your platform budget"]
+  },
+  "icp": {
+    "tiers": [
+      {"name": "Mid-market", "definition": "200-1,000 employees", "fit_notes": "Feel enterprise platform pain without platform teams; fastest sales cycle"},
+      {"name": "Enterprise", "definition": "1,000+ employees", "fit_notes": "Multi-cloud sprawl, compliance pressure; strongest fit for MoFU/BoFU content"}
+    ],
+    "buyer_roles": ["CTO", "VP Infrastructure", "Head of Platform Engineering", "Director of IT Operations"],
+    "pain_points": [
+      "Cloud spend growing faster than usage",
+      "Migration projects stalled at the 60% mark",
+      "On-call burnout in platform teams",
+      "Compliance audits exposing configuration drift"
+    ],
+    "trigger_events": ["data-center contract renewal", "failed audit", "platform lead resignation"],
+    "industry_priorities": {"tier1": ["SaaS", "Financial services", "Healthcare"], "tier2": ["Retail", "Logistics"]},
+    "disqualifiers": ["sub-50 employee startups", "readers seeking hobbyist tutorials"],
+    "geography": "Global, US-weighted"
+  },
+  "service_areas": [
+    {
+      "name": "Cloud Migration",
+      "primary_keywords": ["cloud migration services", "enterprise cloud migration"],
+      "secondary_keywords": ["data center exit strategy", "application migration planning", "cloud migration cost"],
+      "lsi_terms": ["workload assessment", "migration wave planning", "landing zone design", "cutover runbook", "migration factory model", "rehost replatform refactor"],
+      "aeo_questions": [
+        "How long does an enterprise cloud migration actually take?",
+        "What makes cloud migrations fail after the first wave?",
+        "What does a cloud landing zone include?"
+      ]
+    },
+    {
+      "name": "Managed Cloud Operations",
+      "primary_keywords": ["managed cloud operations", "cloud managed services"],
+      "secondary_keywords": ["cloud cost optimization", "cloud operations outsourcing", "FinOps services"],
+      "lsi_terms": ["reserved instance strategy", "rightsizing", "incident response SLO", "cloud governance model", "tagging policy", "drift detection"],
+      "aeo_questions": [
+        "What is the difference between cloud managed services and staff augmentation?",
+        "How do FinOps teams reduce cloud spend without slowing engineering?"
+      ]
+    }
+  ],
+  "cta": {
+    "pillar_pages": [
+      {"title": "The Enterprise Cloud Migration Guide", "url": "https://example.com/guides/cloud-migration", "use_for": "ToFU/MoFU migration topics"},
+      {"title": "Managed Cloud Operations Services", "url": "https://example.com/services/managed-cloud", "use_for": "BoFU operations topics"}
+    ],
+    "approved_verbs": ["explore", "discover", "find"]
+  },
+  "format": {
+    "colors": {"primary": "#1A3C6E", "accent": "#D96C2C", "callout_fill": "#E3EDF7", "neutral_fill": "#F2F2F2"},
+    "font": "Calibri",
+    "banner_text": "CloudWorks Perspective - Publish-Ready Delivery"
+  },
+  "research": {"dataforseo_connected": true, "default_location": "United States", "default_language": "en"},
+  "defaults": {"word_count": "2,000 to 2,300", "data_recency": "2024 to 2026"}
+}

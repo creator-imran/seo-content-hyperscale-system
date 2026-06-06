@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dist/
+*.docx
+!tests/fixtures/*.docx
+.config/
+port-map.local.json
